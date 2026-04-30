@@ -1,0 +1,295 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+}
+
+/* HEADER */
+.header {
+    background-color: rgba(31, 31, 31, 0.7);
+    backdrop-filter: blur(10px); /* efeito vidro estilo Apple */
+    position: sticky;
+    top: 0;
+}
+
+/* TOPO */
+.top-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+/* LOGO */
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.top-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+/* LOGO esquerda */
+.logo {
+    font-size: 22px;
+}
+
+/* BUSCA centro */
+.search-box {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+}
+
+/* ÍCONES direita */
+.icons {
+    position: absolute;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+}
+
+.icons a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #EC4899;
+}
+.top-area {
+    height: 60px;
+}
+.top-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 15px 40px;
+}
+.search-box input {
+    width: 300px;
+}
+.search-box input {
+    background-color: #0F0F0F; /* preto */
+    color: #FFFFFF; /* texto branco */
+    border: 1px solid #333;
+}
+.icons {
+    display: flex;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.icons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    transition: 0.3s;
+}
+
+/* hover neon */
+.icons a:hover {
+    color: #EC4899;
+    transform: scale(1.2);
+}
+
+/* placeholder (texto "Buscar produtos...") */
+.search-box input::placeholder {
+    color: #aaa;
+}
+/* LOGO fica na esquerda */
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* efeito foco neon */
+.search-box input:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 8px #7C3AED;
+}
+
+.search-box button {
+    padding: 8px 14px;
+    border: none;
+    background-color: #7C3AED;
+    color: white;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* glow no hover */
+.search-box button:hover {
+    background-color: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
+
+/* NAVBAR */
+.navbar {
+    border-top: 1px solid #2a2a2a;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+}
+
+/* LINKS */
+.navbar a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* HOVER NEON CLEAN */
+.navbar a:hover {
+    color: #FFFFFF;
+}
+
+/* LINHA NEON SUAVE */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #7C3AED, #EC4899);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    margin: 40px 0;
+}
+
+.carousel-images {
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    border-radius: 12px;
+}
+
+.slide.active {
+    display: block;
+}
+/* GRID */
+.products {
+    padding: 60px 40px;
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.products-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.product-card {
+    background: #1F1F1F;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    width: 220px;
+    transition: 0.3s;
+}
+
+/* IMAGEM */
+.product-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* PREÇO */
+.price {
+    color: #EC4899;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* BOTÃO */
+.product-card button {
+    background: #7C3AED;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+/* HOVER */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #7C3AED;
+}
+
+.product-card button:hover {
+    background: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    margin: 40px 0;
+}
+ /* CARROSSEL */
+.carousel-images {
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    border-radius: 12px;
+}
+
+.slide.active {
+    display: block;
+}
