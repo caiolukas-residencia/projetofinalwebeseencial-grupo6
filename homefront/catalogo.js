@@ -3,22 +3,39 @@ let todosPuffs = []
 async function carregarPuffs() {
     const response = await fetch('puffs.json')
     todosPuffs = await response.json()
-    console.log(todosPuffs)
     const filtrado = filtroPuffs(todosPuffs)
     renderizarPuffs(filtrado)
 }
 
 function filtroPuffs(puffs) {
     const select = document.querySelector('select')
-    if (select.value === "") {
-        return puffs
+    const input = document.querySelector('input[type="text"]')
+    const ordem = document.querySelector('.select-ordem')
+    const termoBusca = input.value.toLowerCase()
+
+        let resultado = puffs.filter((puff) => {
+        const categoriaOk = select.value === "" || puff.categoria === select.value
+        const nomeOk = puff.nome.toLowerCase().includes(termoBusca)
+        return categoriaOk && nomeOk
+    })
+
+    if (ordem.value === "menor") {
+        resultado.sort((a, b) => a.preco - b.preco)
+    } else if (ordem.value === "maior") {
+        resultado.sort((a, b) => b.preco - a.preco)
     }
-    return puffs.filter((puff) => puff.categoria === select.value)
+    
+    return resultado
 }
 
 function renderizarPuffs(puffs) {
     const catalogo = document.querySelector('.catalogo')
-
+    
+    if (puffs.length === 0) {
+        catalogo.innerHTML = '<p class="sem-resultado">Nenhum puff encontrado 😢</p>'
+        return
+    }
+    
     const html = puffs.map((puff) => `
         <div class="product-card" data-categoria="${puff.categoria}">
             <img src="${puff.img}" alt="${puff.nome}">
@@ -32,8 +49,21 @@ function renderizarPuffs(puffs) {
 }
 
 carregarPuffs()
+
 const select = document.querySelector('select')
 select.addEventListener('change', () => {
+    const filtrado = filtroPuffs(todosPuffs)
+    renderizarPuffs(filtrado)
+})
+
+const input = document.querySelector('input[type="text"]')
+input.addEventListener('input', () => {
+    const filtrado = filtroPuffs(todosPuffs)
+    renderizarPuffs(filtrado)
+})
+
+const ordem = document.querySelector('.select-ordem')
+ordem.addEventListener('change', () => {
     const filtrado = filtroPuffs(todosPuffs)
     renderizarPuffs(filtrado)
 })
