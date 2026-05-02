@@ -12,13 +12,12 @@
 </head>
 
 <body>
-     <!-- HEADER (topo completo) -->
+     
     <header class="header">
           
-        <!-- aba de pesquisa -->
+        
         <div class="top-area">
             <div class="icons">
-                <!-- PRA QUEM FOR FAZER A ABA DE LOGIN, USE LOGIN.HTML E CARRINHO.HTML PFV -->
                 <a href="login.html">👤</a>
                 <a href="carrinho.html">🛒</a>
              </div>
@@ -29,7 +28,7 @@
                 <button>🔍</button>
             </div>
         </div>
-        <!-- navbar -->
+
         <nav class="navbar">
             <ul>
                 <li><a href="#personalizado">Puff personalizado</a></li>
@@ -44,7 +43,7 @@
         <h2 class="mb-4">Carrinho </h2>
 
         <div class="row g-4">
-            <!-- Lista de Produtos (GET Simulado) -->
+            <!-- Lista de Produtos -->
             <div class="col-lg-8">
                 <div class="glass-card">
                     <div class="table-responsive">
@@ -59,28 +58,7 @@
                                 </tr>
                             </thead>
                             <tbody id="cart-items">
-                            <!-- Os itens serão inseridos aqui pelo JavaScript -->
-                            
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <img src="https://via.placeholder.com/80" class="cart-item-img me-3" alt="Puff">
-                                        <div>
-                                            <p class="mb-0 fw-bold">Puff Obsidian Gold</p>
-                                            <small class="text-secondary">Personalizado</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>R$ 1.250,00</td>
-                                <td>
-                                    <div class="quantity-control">
-                                        <button class="btn-qty"><i class="fas fa-minus"></i></button>
-                                        <span>1</span>
-                                        <button class="btn-qty"><i class="fas fa-plus"></i></button>
-                                    </div>
-                                </td>
-                                <td>R$ 1.250,00</td>
-                                <td><button class="btn text-danger"><i class="fas fa-trash"></i></button></td>
-                            
+                                <!-- o JS adicionara aqui os itens  -->
                             </tbody>
                         </table>
                     </div>
@@ -114,6 +92,7 @@
             </div>
         </div>
     </div>
+    <script src="carrinho.js"></script>
 </body>
 
 </html>

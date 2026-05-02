@@ -29,23 +29,24 @@ function filtroPuffs(puffs) {
 }
 
 function renderizarPuffs(puffs) {
-    const catalogo = document.querySelector('.catalogo')
+    const catalogo = document.querySelector('.catalogo');
     
     if (puffs.length === 0) {
-        catalogo.innerHTML = '<p class="sem-resultado">Nenhum puff encontrado 😢</p>'
-        return
+        catalogo.innerHTML = '<p class="sem-resultado">Nenhum puff encontrado 😢</p>';
+        return;
     }
-    
     const html = puffs.map((puff) => `
         <div class="product-card" data-categoria="${puff.categoria}">
             <img src="${puff.img}" alt="${puff.nome}">
             <h3>${puff.nome}</h3>
-            <p class="price">R$ ${puff.preco}</p>
-            <button>Adicionar ao carrinho</button>
+            <p class="price">R$ ${puff.preco.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</p>
+            <button onclick="adicionarAoCarrinho(${puff.id}, '${puff.nome}', ${puff.preco}, '${puff.img}')">
+                Adicionar ao carrinho
+            </button>
         </div>
-    `).join('')
+    `).join('');
 
-    catalogo.innerHTML = html
+    catalogo.innerHTML = html;
 }
 
 carregarPuffs()
@@ -67,3 +68,25 @@ ordem.addEventListener('change', () => {
     const filtrado = filtroPuffs(todosPuffs)
     renderizarPuffs(filtrado)
 })
+
+function adicionarAoCarrinho(id, nome, preco, img) {
+    let carrinho = JSON.parse(localStorage.getItem('cart_items')) || [];
+
+    const produtoExistente = carrinho.find(item => item.id === id);
+
+    if (produtoExistente) {
+        produtoExistente.qtd += 1;
+    } else {
+        carrinho.push({
+            id: id,
+            nome: nome,
+            preco: preco,
+            img: img,
+            qtd: 1
+        });
+    }
+
+    localStorage.setItem('cart_items', JSON.stringify(carrinho));
+
+    alert(`${nome} foi adicionado ao carrinho!`);
+}
