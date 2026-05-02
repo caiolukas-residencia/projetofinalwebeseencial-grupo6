@@ -1,0 +1,248 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+}
+
+/* HEADER — mobile primeiro */
+.header {
+    background-color: rgba(31, 31, 31, 0.7);
+    backdrop-filter: blur(10px);
+    position: static;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* LOGO */
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* ÍCONES */
+.icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icons a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #EC4899;
+    transform: scale(1.2);
+}
+
+/* SEARCH BOX */
+.search-box {
+    display: flex;
+    width: 100%;
+}
+
+.search-box select {
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    appearance: none;
+    padding: 8px 12px;
+    padding-right: 30px;
+    border-radius: 8px 0 0 8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.search-box input {
+    flex: 1;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    padding: 8px 12px;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-box input:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 8px #7C3AED;
+    outline: none;
+}
+
+.search-box button {
+    padding: 8px 14px;
+    border: none;
+    background-color: #7C3AED;
+    color: white;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;
+        align-items: center;
+        padding: 15px 40px;
+        position: relative;
+        height: 60px;
+    }
+
+    .search-box {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+    }
+
+    .search-box input {
+        width: 300px;
+    }
+
+    .icons {
+        margin-left: auto;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+
+/* NAVBAR */
+.navbar {
+    border-top: 1px solid #2a2a2a;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #FFFFFF;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #7C3AED, #EC4899);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* GRID — mobile primeiro */
+.catalogo {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+    .catalogo {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    .catalogo {
+        gap: 30px;
+        padding: 60px 40px;
+    }
+}
+
+/* CARD */
+.product-card {
+    background: #1F1F1F;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    transition: 0.3s;
+}
+
+/* TABLET+ */
+@media (min-width: 600px) {
+    .product-card {
+        width: 220px;
+    }
+}
+
+/* IMAGEM */
+.product-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* PREÇO */
+.price {
+    color: #EC4899;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* BOTÃO */
+.product-card button {
+    background: #7C3AED;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+/* HOVER */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #7C3AED;
+}
+
+.product-card button:hover {
+    background: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
