@@ -44,10 +44,10 @@ formPuff.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const dataURL = canvas.toDataURL('image/png');
-    const nomeForm = document.getElementById('nome').value;
+    const emailForm = document.getElementById('email').value;
     const detalhesForm = document.getElementById('detalhes').value;
 
-    const dadosParaEnviar = { nome: nomeForm, detalhes: detalhesForm, imagem: dataURL };
+    const dadosParaEnviar = { email: emailForm, detalhes: detalhesForm, imagem: dataURL };
 
     try {
         const btnSubmit = document.querySelector('.btn-principal');
@@ -62,7 +62,7 @@ formPuff.addEventListener('submit', async (e) => {
 
         if (resposta.ok) {
             const retorno = await resposta.json();
-            console.log("✅ POST SUCESSO! Servidor respondeu:", retorno);
+            console.log("POST concluido. Servidor respondeu:", retorno);
 
             const divSucesso = document.getElementById('mensagemSucesso');
             if (divSucesso) divSucesso.style.display = 'block';
