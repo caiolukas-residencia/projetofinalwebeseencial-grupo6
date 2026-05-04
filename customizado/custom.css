@@ -1,0 +1,355 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+}
+
+/* HEADER */
+.header {
+    background-color: rgba(31, 31, 31, 0.7);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100; 
+}
+
+/* Layout em coluna para mobile */
+.top-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    position: relative; 
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+/* BUSCA */
+.search-box {
+    display: flex;
+    width: 100%;
+    max-width: 350px;
+}
+
+.search-box input {
+    flex: 1; 
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    padding: 10px 12px;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-box input:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 8px #7C3AED;
+}
+
+.search-box button {
+    padding: 8px 16px;
+    border: none;
+    background-color: #7C3AED;
+    color: white;
+    border-radius: 0 8px 8px 0; 
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
+
+/* ÍCONES */
+.icons {
+    display: flex;
+    gap: 20px;
+    position: absolute;
+    top: 18px;
+    right: 20px;
+}
+
+.icons a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #EC4899;
+    transform: scale(1.2);
+}
+
+/* NAVBAR */
+.navbar {
+    border-top: 1px solid #2a2a2a;
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 12px 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #FFFFFF;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #7C3AED, #EC4899);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* FORMULÁRIO E MASCOTE (MOBILE) */
+
+h1 {
+    text-align: center;
+    margin: 30px 15px 15px;
+    font-size: 24px;
+}
+
+.form-encomenda {
+    margin: 0 15px 40px; /* Margens laterais para não grudar na tela */
+    padding: 20px;
+    background-color: #1F1F1F;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: 0.3s;
+    resize: vertical;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 8px #7C3AED;
+}
+
+/* QUADRO DE DESENHO E MASCOTE */
+.draw-area-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.canvas-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#quadroDesenho {
+    border: 2px dashed #333;
+    background-color: #ffffff;
+    cursor: crosshair;
+    border-radius: 12px;
+    touch-action: none;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+#quadroDesenho:hover {
+    border-color: #7C3AED;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.2);
+}
+
+/* ESCONDE O MASCOTE NO MOBILE */
+.mascote-column {
+    display: none; 
+}
+
+/* BOTÕES DO FORMULÁRIO */
+.btn-principal {
+    background-color: #7C3AED;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-principal:hover {
+    background-color: #EC4899;
+    box-shadow: 0 0 10px #EC4899;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: #EC4899;
+    border: 1px solid #EC4899;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+    width: 100%;
+    max-width: 300px;
+}
+
+.btn-secundario:hover {
+    background-color: #EC4899;
+    color: white;
+    box-shadow: 0 0 10px #EC4899;
+}
+
+/* Mensagem de Sucesso (JS) */
+.mensagem-sucesso {
+    display: none;
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #10B981;
+    border: 1px solid #10B981;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/*2. DESKTOP (Telas maiores que 768px)*/
+
+@media (min-width: 768px) {
+    /* HEADER VOLTA AO NORMAL */
+    .top-area {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 40px;
+        height: 60px;
+        position: relative;
+    }
+
+    .search-box {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+    }
+
+    .search-box input {
+        width: 300px;
+    }
+
+    .icons {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .navbar ul {
+        gap: 40px;
+    }
+
+    /* FORMULÁRIO EXPANDE E REVELA O MASCOTE */
+    h1 {
+        font-size: 32px;
+        margin-top: 40px;
+    }
+
+    .form-encomenda {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+    }
+
+    .draw-area-wrapper {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .canvas-column {
+        align-items: flex-start;
+        width: auto;
+    }
+
+    .btn-secundario {
+        width: auto;
+    }
+
+    .mascote-column {
+        display: block;
+    }
+
+    .mascote-svg {
+        width: 200px;
+        height: auto;
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0px 5px 15px rgba(0,0,0, 0.5));
+    }
+}
