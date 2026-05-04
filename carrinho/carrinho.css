@@ -187,8 +187,19 @@ h1, h2, h3, .font-luxury {
 }
 
 .table {
+    background-color: transparent !important;
     color: rgb(255, 255, 255) !important;
     border-color: rgba(255, 255, 255, 0.1);
+}
+
+.table td, .table th {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.table-responsive {
+    background-color: transparent !important;
 }
 
 .text-success{
@@ -202,7 +213,7 @@ h1, h2, h3, .font-luxury {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #ffffff;
+    background-color: transparent !important;
     padding: 5px 10px;
     border-radius: 8px;
     width: fit-content;
@@ -210,6 +221,7 @@ h1, h2, h3, .font-luxury {
 
 .btn-qty {
     background: none;
+    color: white;
     border: none;
     cursor: pointer;
     transition: 0.3s;
