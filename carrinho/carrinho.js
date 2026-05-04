@@ -3,22 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const subtotalElement = document.getElementById('cart-subtotal');
     const totalElement = document.getElementById('cart-total');
 
-    // 1. FUNÇÃO PARA CARREGAR DADOS DO LOCALSTORAGE
     function getCartData() {
         const data = localStorage.getItem('cart_items');
-        return data ? JSON.parse(data) : [
-            // Dados iniciais de exemplo caso o carrinho esteja vazio no primeiro acesso
-            { id: 1, nome: "Puff Obsidian Gold", preco: 1250.00, qtd: 1, img: "https://via.placeholder.com/80" }
-        ];
+        return data ? JSON.parse(data) : [];
     }
 
-    // 2. FUNÇÃO PARA SALVAR NO LOCALSTORAGE
     function saveCartData(items) {
         localStorage.setItem('cart_items', JSON.stringify(items));
         renderCart();
     }
 
-    // 3. FUNÇÃO PARA RENDERIZAR O HTML
     function renderCart() {
         const items = getCartData();
         cartItemsContainer.innerHTML = '';
@@ -68,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
         totalElement.innerText = `R$ ${totalCarrinho.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
     }
 
-    // 4. FUNÇÕES GLOBAIS PARA OS BOTÕES (Acessíveis via onclick no HTML gerado)
     window.changeQty = (index, delta) => {
         let items = getCartData();
         items[index].qtd += delta;

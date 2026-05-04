@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout de Luxo | Finalizar Compra</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+
+        <div class="top-area">
+            <div class="icons">
+                <a href="../login/login.html">👤</a>
+                <a href="../carrinho/carrinho.html">🛒</a>
+            </div>
+            <div class="logo">PUFF'S</div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Buscar produtos...">
+                <button>🔍</button>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="../customizado/custom.html">Puff personalizado</a></li>
+                <a href="../catalogo/catalogo.html">Catálogo</a>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main class="checkout-container">
+        <div class="checkout-grid">
+            <section class="checkout-form-section">
+                <h1 class="checkout-title">Finalizar Pedido</h1>
+
+                <div class="glass-card mb-30">
+                    <h3><i class="fas fa-shipping-fast"></i> Informações de Entrega</h3>
+                    <form class="checkout-form">
+                        <div class="form-group full">
+                            <input type="text" placeholder="Nome Completo" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" placeholder="CEP" required>
+                            <input type="text" placeholder="Cidade" required>
+                        </div>
+                        <div class="form-group full">
+                            <input type="text" placeholder="Endereço (Rua, Número, Bairro)" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <h3><i class="fas fa-credit-card"></i> Pagamento</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cartao" checked>
+                            <span>Cartão de Crédito</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="pix">
+                            <span>Pix (5% OFF)</span>
+                        </label>
+                    </div>
+
+                    <div id="pix-info-container" class="glass-card pix-container">
+                        <p class="pix-instruction">Escaneie o QR Code ou copie a chave abaixo:</p>
+
+                        <div class="pix-key-box">
+                            d612b8af-cf29-43b5-b571-3f69f09b60b3
+                        </div>
+
+                        <button type="button" onclick="copyPix()" class="btn-luxury btn-pix-copy">
+                            Copiar Chave Pix
+                        </button>
+                    </div>
+
+                    <div id="card-form-container">
+                        <form class="checkout-form">
+                            <div class="form-group full">
+                                <input type="text" placeholder="Número do Cartão" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" placeholder="MM/AA" required>
+                                <input type="text" placeholder="CVV" required>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="order-summary-section">
+                <div class="glass-card sticky-summary">
+                    <h3>Resumo do Pedido</h3>
+
+                    <div id="checkout-items-list" class="cart-items"></div>
+
+                    <hr class="divider">
+
+                    <div class="summary-details">
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Frete</span>
+                            <span class="text-neon-pink">Grátis</span>
+                        </div>
+
+                        <div id="pix-discount-row" class="summary-line" style="display: none;">
+                            <span>Desconto Pix (5%)</span>
+                            <span class="text-neon-pink">- R$ 0,00</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total</span>
+                            <span id="checkout-total" class="text-warning">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-finish" class="btn-luxury w-100">Confirmar Compra</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="checkout.js"></script>
+</body>
+
+</html>
