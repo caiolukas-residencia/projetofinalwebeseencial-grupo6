@@ -36,6 +36,10 @@ h1, h2, h3, .font-luxury {
     letter-spacing: 1px;
 }
 
+.logo:hover{
+    transform: scale(1.2);
+}
+
 .logo a {
     text-decoration: none;
     color: #FFFFFF;
