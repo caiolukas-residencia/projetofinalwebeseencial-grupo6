@@ -161,10 +161,10 @@ h1, h2, h3, .font-luxury {
 }
 
 .glass-card {
-    background: var(--glass);
+    background: rgba(31, 31, 31, 0.6);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid var(--glass-border);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 15px;
     padding: 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -189,14 +189,14 @@ input[type="text"] {
     width: 100%;
     padding: 12px 15px;
     background: rgba(0,0,0,0.3);
-    border: 1px solid var(--glass-border);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     color: white;
     outline: none;
 }
 
 input[type="text"]:focus {
-    border-color: var(--accent-purple);
+    border-color: #7C3AED;
 }
 
 .payment-methods {
@@ -229,7 +229,7 @@ input[type="text"]:focus {
     height: 80px;
     object-fit: cover;
     border-radius: 10px;
-    border: 1px solid var(--glass-border);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .item-name {
@@ -251,7 +251,7 @@ input[type="text"]:focus {
 .btn-qty {
     background: none;
     border: none;
-    color: var(--accent-purple);
+    color: #7C3AED;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -276,11 +276,11 @@ input[type="text"]:focus {
     font-size: 1.2rem;
     font-weight: 700;
     color: #fff;
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 15px;
 }
 
-.text-neon-pink { color: var(--accent-pink); }
+.text-neon-pink { color: white; }
 
 .text-warning { color: white !important; font-size: 1.5rem; }
 
@@ -307,14 +307,14 @@ input[type="text"]:focus {
 
 hr.divider {
     border: none;
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     margin: 20px 0;
 }
 
 .pix-container {
     display: none; 
     margin-top: 15px;
-    border: 1px dashed var(--accent-purple);
+    border: 1px dashed #7C3AED;
     background: rgba(124, 58, 237, 0.1);
     transition: all 0.3s ease;
 }
