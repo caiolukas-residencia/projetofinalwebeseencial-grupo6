@@ -1,12 +1,10 @@
-/* Em vez de :root, defina as bases no body */
 body {
     margin: 0;
-    font-family: 'Outfit', -apple-system, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     background-color: #0F0F0F;
     color: #FFFFFF;
 }
 
-/* Use seletores de grupo para elementos repetitivos */
 h1, h2, h3, .font-luxury {
     font-family: 'Playfair Display', serif;
     letter-spacing: -0.02em;
@@ -23,7 +21,6 @@ h1, h2, h3, .font-luxury {
     width: 100%;
 }
 
-/* Área Superior sempre em linha */
 .top-area {
     display: flex;
     justify-content: space-between;
@@ -34,13 +31,9 @@ h1, h2, h3, .font-luxury {
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-family: 'Playfair Display', serif;
-    /* Posicionamento fixo à esquerda */
-    position: absolute;
-    left: 40px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
 }
 
 .logo a {
@@ -48,7 +41,6 @@ h1, h2, h3, .font-luxury {
     color: #FFFFFF;
 }
 
-/* Busca centralizada sem empurrar os outros elementos */
 .search-box {
     display: flex;
     width: 350px;
@@ -87,7 +79,6 @@ h1, h2, h3, .font-luxury {
     background-color: #EC4899;
 }
 
-/* Ícones à direita */
 .icons {
     display: flex;
     gap: 20px;
@@ -107,7 +98,6 @@ h1, h2, h3, .font-luxury {
     transform: scale(1.2);
 }
 
-/* NAVBAR (Menu inferior) */
 .navbar {
     border-top: 1px solid #2a2a2a;
 }

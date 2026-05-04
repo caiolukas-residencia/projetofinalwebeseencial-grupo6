@@ -79,6 +79,5 @@ document.addEventListener('DOMContentLoaded', () => {
         saveCartData(items);
     };
 
-    // Inicializa a tela
     renderCart();
 });
