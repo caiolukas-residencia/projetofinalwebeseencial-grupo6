@@ -177,11 +177,11 @@ h1, h2, h3, .font-luxury {
     letter-spacing: 1px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-radius: 10px;
+    cursor: pointer;
 }
 
 .btn-luxury:hover {
     transform: translateY(-2px);
-    color: #ffffff;
     background-color: #EC4899;
     box-shadow: 0 0 10px #EC4899;
 }

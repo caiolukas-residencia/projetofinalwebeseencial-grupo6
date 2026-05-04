@@ -190,13 +190,14 @@ input[type="text"] {
     padding: 12px 15px;
     background: rgba(0,0,0,0.3);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    border-radius: 10px;
     color: white;
     outline: none;
 }
 
 input[type="text"]:focus {
     border-color: #7C3AED;
+    box-shadow: 0 0 10px #7C3AED;
 }
 
 .payment-methods {
@@ -293,7 +294,7 @@ input[type="text"]:focus {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     border-radius: 10px;
     cursor: pointer;
@@ -303,7 +304,7 @@ input[type="text"]:focus {
 .btn-luxury:hover {
     transform: translateY(-2px);
     background-color: #EC4899;
-    box-shadow: 0 0 10px #EC4899(124, 58, 237, 0.4);
+    box-shadow: 0 0 10px #EC4899;
 }
 
 hr.divider {
