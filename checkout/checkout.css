@@ -59,7 +59,7 @@ h1, h2, h3, .font-luxury {
     color: #FFFFFF;
     border: 1px solid #333;
     padding: 10px 15px;
-    border-radius: 8px 0 0 8px;
+    border-radius: 8px 0 0 8px !important;
     outline: none;
     transition: 0.3s;
 }
@@ -304,7 +304,7 @@ input[type="text"]:focus {
 .btn-luxury:hover {
     transform: translateY(-2px);
     background-color: #EC4899;
-    box-shadow: 0 0 10px #EC4899;
+    box-shadow: 0 0 10px #EC4899 ;
 }
 
 hr.divider {
@@ -316,8 +316,7 @@ hr.divider {
 .pix-container {
     display: none; 
     margin-top: 15px;
-    border: 1px dashed #7C3AED;
-    background: rgba(124, 58, 237, 0.1);
+    background-color: transparent;
     transition: all 0.3s ease;
 }
 
