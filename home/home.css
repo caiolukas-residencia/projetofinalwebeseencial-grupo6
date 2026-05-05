@@ -1,3 +1,4 @@
+/* BASE E VARIÁVEIS */
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -5,53 +6,33 @@ body {
     color: #FFFFFF;
 }
 
-/* HEADER */
+/* HEADER & NAVEGAÇÃO (MOBILE PADRÃO) */
 .header {
     background-color: rgba(31, 31, 31, 0.7);
-    backdrop-filter: blur(10px); /* efeito vidro estilo Apple */
+    backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
-/* TOPO */
 .top-area {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 15px 40px;
+    justify-content: space-between;
+    padding: 15px 20px;
+    gap: 15px;
 }
 
-/* LOGO */
 .logo {
+    order: 1; 
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 1px;
 }
-.top-area {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 15px 40px;
-}
 
-/* LOGO esquerda */
-.logo {
-    font-size: 22px;
-}
-
-/* BUSCA centro */
-.search-box {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-}
-
-/* ÍCONES direita */
 .icons {
-    position: absolute;
-    right: 40px;
+    order: 2; 
     display: flex;
     gap: 15px;
 }
@@ -63,56 +44,32 @@ body {
     transition: 0.3s;
 }
 
-.icons a:hover {
-    color: #EC4899;
-}
-.top-area {
-    height: 60px;
-}
-.top-area {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 15px 40px;
-}
-.search-box input {
-    width: 300px;
-}
-.search-box input {
-    background-color: #0F0F0F; /* preto */
-    color: #FFFFFF; /* texto branco */
-    border: 1px solid #333;
-}
-.icons {
-    display: flex;
-    gap: 15px;
-    margin-left: auto;
-}
-
-.icons a {
-    text-decoration: none;
-    font-size: 20px;
-    color: white;
-    transition: 0.3s;
-}
-
-/* hover neon */
 .icons a:hover {
     color: #EC4899;
     transform: scale(1.2);
 }
 
-/* placeholder (texto "Buscar produtos...") */
+.search-box {
+    order: 3; 
+    width: 100%;
+    display: flex;
+}
+
+.search-box input {
+    flex: 1;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    padding: 8px 14px;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
 .search-box input::placeholder {
     color: #aaa;
 }
-/* LOGO fica na esquerda */
-.logo {
-    font-size: 22px;
-    font-weight: 600;
-}
 
-/* efeito foco neon */
 .search-box input:focus {
     border-color: #7C3AED;
     box-shadow: 0 0 8px #7C3AED;
@@ -128,13 +85,11 @@ body {
     transition: 0.3s;
 }
 
-/* glow no hover */
 .search-box button:hover {
     background-color: #EC4899;
     box-shadow: 0 0 10px #EC4899;
 }
 
-/* NAVBAR */
 .meu-navbar {
     border-top: 1px solid #2a2a2a;
 }
@@ -142,13 +97,13 @@ body {
 .meu-navbar ul {
     display: flex;
     justify-content: center;
-    gap: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
     list-style: none;
     margin: 0;
-    padding: 12px 0;
+    padding: 12px 20px;
 }
 
-/* LINKS */
 .meu-navbar a {
     text-decoration: none;
     color: #ccc;
@@ -157,12 +112,10 @@ body {
     transition: 0.3s;
 }
 
-/* HOVER NEON CLEAN */
 .meu-navbar a:hover {
     color: #FFFFFF;
 }
 
-/* LINHA NEON SUAVE */
 .meu-navbar a::after {
     content: "";
     position: absolute;
@@ -177,217 +130,203 @@ body {
 .meu-navbar a:hover::after {
     width: 100%;
 }
+
+/* CARROSSEL (MOBILE PADRÃO) */
 .meu-carousel {
+    position: relative; 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-
-    margin: 40px 0;
+    margin: 20px 0;
+    padding: 0 10px;
 }
 
 .carousel-images {
-    width: 300px;
-    height: 300px;
+    width: 100%;
+    border-radius: 12px;
     overflow: hidden;
     position: relative;
 }
 
 .slide {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: 200px; /* Mais fino no celular */
+    object-fit: contain;
+    object-position: center;
     display: none;
-    border-radius: 12px;
 }
 
 .slide.active {
     display: block;
-}
-/* GRID */
-.products {
-    padding: 60px 40px;
-}
-
-.products h2 {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.products-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-/* CARD */
-.product-card {
-    background: #1F1F1F;
-    padding: 20px;
-    border-radius: 16px;
-    text-align: center;
-    width: 220px;
-    transition: 0.3s;
-}
-
-/* IMAGEM */
-.product-card img {
-    width: 100%;
-    border-radius: 12px;
-    margin-bottom: 10px;
-}
-
-/* PREÇO */
-.price {
-    color: #EC4899;
-    font-weight: bold;
-    margin: 10px 0;
-}
-
-/* BOTÃO */
-.product-card button {
-    background: #7C3AED;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-    width: 100%;
-}
-
-/* HOVER */
-.product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 20px #7C3AED;
-}
-
-.product-card button:hover {
-    background: #EC4899;
-    box-shadow: 0 0 10px #EC4899;
-}
-/* CARROSSEL */
-.meu-carousel {
-position: relative; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 40px 0; 
 }
 
 .meu-carousel button {
     position: absolute; 
     top: 50%; 
     transform: translateY(-50%); 
-    z-index: 10; /* Garante que fiquem sempre por cima da imagem */
-    
+    z-index: 10; 
     background-color: rgba(31, 31, 31, 0.7); 
     backdrop-filter: blur(5px);
     color: #FFFFFF;
     border: 2px solid #7C3AED; 
     border-radius: 50%; 
-    width: 45px;
-    height: 45px;
-    font-size: 18px;
+    width: 35px; /* Menor no mobile */
+    height: 35px;
+    font-size: 14px;
     cursor: pointer;
     transition: all 0.3s ease;
-    
-    /* Centraliza a setinha dentro do círculo */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.meu-carousel button:first-of-type {
-    left: 20px;
-}
-
-.meu-carousel button:last-of-type {
-    right: 20px;
-}
+.meu-carousel button:first-of-type { left: 15px; }
+.meu-carousel button:last-of-type { right: 15px; }
 
 .meu-carousel button:hover {
-    background-color: #7C3AED; /* Fundo fica totalmente roxo */
-    box-shadow: 0 0 15px #7C3AED; /* Brilho neon */
-    transform: translateY(-50%) scale(1.15); /* Dá um leve zoom no botão */
+    background-color: #7C3AED; 
+    box-shadow: 0 0 15px #7C3AED; 
+    transform: translateY(-50%) scale(1.15); 
 }
 
-.carousel-images {
+/* GRID E CARDS (MOBILE PADRÃO) */
+.products {
+    padding: 40px 20px;
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.products-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
     width: 100%;
-    height: auto;
-    overflow: hidden;
-    position: relative;
-    border-radius: 12px;
 }
 
-.slide {
-    width: 100%;
-    height: 300px;
-    object-fit: contain;
-    object-position: center;
-}
-
-.slide.active {
-    display: block;
-}
-
-/* SOBRESCREVENDO OS CARDS DO BOOTSTRAP */
-
-/* Fundo do card e texto */
+/* Cards Customizados e Bootstrap unificados no mobile */
+.product-card, 
 .products-grid .card {
     background-color: #1F1F1F;
     color: #FFFFFF;
     border: 1px solid #333; 
     border-radius: 16px;
+    text-align: center;
+    width: 100%; /* Ocupa a tela toda no celular */
+    max-width: 320px; 
     transition: 0.3s;
 }
 
-/* Efeito Neon ao passar o mouse no Card */
+.product-card { padding: 20px; }
+
+.product-card:hover,
 .products-grid .card:hover {
     transform: translateY(-8px);
     box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
 }
 
-/* Deixando as imagens com o mesmo arredondamento do topo do card */
+/* Imagens dos Cards */
+.product-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
 .products-grid .card-img-top {
-    width: 100%; /* Garante que ocupe a largura do card (18rem) */
-    
+    width: 100%; 
     aspect-ratio: 1 / 1; 
     object-fit: cover;
     object-position: center; 
-    
     border-top-left-radius: 16px; 
     border-top-right-radius: 16px;
 }
 
-/* Ajustando o Botão Azul do Bootstrap para o seu Botão Neon */
+/* Tipografia e Botões dos Cards */
+.price {
+    color: #EC4899;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.product-card button,
 .products-grid .btn-primary {
     background-color: #7C3AED;
     border: none;
+    padding: 10px;
     border-radius: 8px;
+    color: white;
+    cursor: pointer;
     transition: 0.3s;
     width: 100%; 
     font-weight: bold;
 }
 
-/* Hover Rosa no botão */
+.product-card button:hover,
 .products-grid .btn-primary:hover {
     background-color: #EC4899; 
     box-shadow: 0 0 10px #EC4899;
 }
 
-.card-img-container {
-  width: 100%; 
-  aspect-ratio: 1 / 1; 
-  overflow: hidden;
-  border-radius: 8px 8px 0 0; 
-}
 
-.card-img-container img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; 
-  object-position: center; 
+/* ADAPTAÇÕES DESKTOP (Telas maiores que 768px) */
+@media (min-width: 768px) {
+    
+    /* Topo: Busca vai para o centro e fica na mesma linha */
+    .top-area {
+        padding: 15px 40px;
+        flex-wrap: nowrap;
+    }
+    
+    /* No PC, a busca desgruda da parte de baixo e centraliza*/
+    .search-box {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+    }
+    
+    .search-box input {
+        width: 300px;
+    }
+    
+    .meu-navbar ul {
+        gap: 40px;
+    }
+    
+    .meu-carousel {
+        margin: 40px 0;
+        padding: 0;
+    }
+    
+    .slide {
+        height: 300px;
+    }
+    
+    .meu-carousel button {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .meu-carousel button:first-of-type { left: 20px; }
+    .meu-carousel button:last-of-type { right: 20px; }
+    
+    .products {
+        padding: 60px 40px;
+    }
+    
+    .products-grid {
+        gap: 30px;
+    }
+    
+    .product-card {
+        width: 220px;
+    }
+    
+    .products-grid .card {
+        width: 18rem !important; 
+    }
 }
