@@ -1,0 +1,263 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+}
+
+
+.header {
+    background-color: rgba(31, 31, 31, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #2a2a2a;
+    width: 100%;
+}
+
+.top-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    position: relative;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+.logo:hover{
+    transform: scale(1.2);
+}
+
+.search-box {
+    display: flex;
+    width: 350px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.search-box input {
+    flex: 1;
+    background-color: #0F0F0F;
+    color: #FFFFFF;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #7C3AED;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+.search-box button {
+    padding: 0 16px;
+    border: none;
+    background-color: #7C3AED;
+    color: white;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #EC4899;
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+    position: absolute;
+    right: 40px;
+}
+
+.icons a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #EC4899;
+    transform: scale(1.2);
+}
+
+.navbar {
+    border-top: 1px solid #2a2a2a;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0 auto;
+    padding: 5px 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 500;
+    font-size: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #FFFFFF;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #7C3AED, #EC4899);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* FORMULÁRIO */
+.campo_formulario {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.delete-container {
+  width: 100%;
+  max-width: 320px;
+  /* background: #a641d1; */
+  background-color: #242424;
+  color: #000;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgb(0, 0, 0);
+
+}
+
+/* TÍTULO */
+#delete_text {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 16px;
+  color: #FFFFFF;
+}
+
+/* INPUTS */
+.input-group {
+  margin-bottom: 14px;
+  color: white;
+}
+
+.input-group label {
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: block;
+  color: white;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+  background-color: transparent;
+  color: white;
+  margin-bottom: 15px;
+}
+
+input::placeholder {
+    color: #b0b0b0;
+    opacity: 1;
+}
+
+/* BOTÃO */
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #7C3AED;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-size: 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #EC4899;
+  box-shadow:1px 1px 30px  #EC4899;
+  color: #000   ;
+  
+}
+
+/* MENSAGENS */
+.error {
+  color: red;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.success {
+  color: green;
+  text-align: center;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+    .top-area {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 40px;
+        height: 60px;
+        position: relative;
+    }
+
+    .search-box {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+    }
+
+    .search-box input {
+        width: 300px;
+    }
+
+    .icons {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .navbar ul {
+        gap: 40px;
+    }
+}
