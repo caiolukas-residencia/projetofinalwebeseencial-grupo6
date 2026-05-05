@@ -48,10 +48,15 @@ formPuff.addEventListener('submit', async (e) => {
     const detalhesForm = document.getElementById('detalhes').value;
 
     const dadosParaEnviar = { email: emailForm, detalhes: detalhesForm, imagem: dataURL };
+    
+    const btnSubmit = document.querySelector('.btn-principal');
+    const textoOriginal = btnSubmit.innerText;
+    
+    // Pegamos as duas divs de aviso
+    const divSucesso = document.getElementById('mensagemSucesso');
+    const divErro = document.getElementById('mensagemErro');
 
     try {
-        const btnSubmit = document.querySelector('.btn-principal');
-        const textoOriginal = btnSubmit.innerText;
         btnSubmit.innerText = "Enviando...";
 
         const resposta = await fetch('https://httpbin.org/post', {
@@ -61,10 +66,10 @@ formPuff.addEventListener('submit', async (e) => {
         });
 
         if (resposta.ok) {
+            // SUCESSO
             const retorno = await resposta.json();
             console.log("POST concluido. Servidor respondeu:", retorno);
 
-            const divSucesso = document.getElementById('mensagemSucesso');
             if (divSucesso) divSucesso.style.display = 'block';
 
             setTimeout(() => {
@@ -73,9 +78,30 @@ formPuff.addEventListener('submit', async (e) => {
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 if (divSucesso) divSucesso.style.display = 'none';
             }, 4000);
+            
+        } else {
+            // ERRO DA PARTE DO SERVIDOR (Ex: Erro 500 ou 400)
+            console.error("Servidor retornou erro:", resposta.status);
+            mostrarErro(divErro);
         }
-        btnSubmit.innerText = textoOriginal;
+        
     } catch (erro) {
-        console.error("Erro no fetch:", erro);
+        // ERRO DE REDE (Ex: Sem internet)
+        console.error("Erro no fetch (problema de rede):", erro);
+        mostrarErro(divErro);
+        
+    } finally {
+        // O bloco 'finally' sempre executa, dando certo ou errado, garantindo que o botão volte ao normal
+        btnSubmit.innerText = textoOriginal;
     }
 });
+
+// Função auxiliar para exibir o erro e ocultá-lo depois de 4 segundos
+function mostrarErro(elementoDiv) {
+    if (elementoDiv) {
+        elementoDiv.style.display = 'block';
+        setTimeout(() => {
+            elementoDiv.style.display = 'none';
+        }, 4000);
+    }
+}
