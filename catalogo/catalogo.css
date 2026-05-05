@@ -5,7 +5,6 @@ body {
     color: #FFFFFF;
 }
 
-/* HEADER — mobile primeiro */
 .header {
     background-color: rgba(31, 31, 31, 0.7);
     backdrop-filter: blur(10px);
@@ -16,7 +15,6 @@ body {
     gap: 10px;
 }
 
-/* LOGO */
 .logo {
     font-size: 20px;
     font-weight: 600;
@@ -24,7 +22,16 @@ body {
     margin: 0;
 }
 
-/* ÍCONES */
+a.logo {
+    text-decoration: none; 
+    color: white;
+    display: inline-block;
+}
+
+a.logo::after {
+    content: none;
+}
+
 .icons {
     display: flex;
     gap: 15px;
@@ -42,7 +49,6 @@ body {
     transform: scale(1.2);
 }
 
-/* SEARCH BOX */
 .search-box {
     display: flex;
     width: 100%;
@@ -94,7 +100,6 @@ body {
     box-shadow: 0 0 10px #EC4899;
 }
 
-/* DESKTOP */
 @media (min-width: 768px) {
     .header {
         flex-direction: row;
@@ -124,7 +129,6 @@ body {
     }
 }
 
-/* NAVBAR */
 .navbar {
     border-top: 1px solid #2a2a2a;
 }
@@ -165,7 +169,6 @@ body {
     width: 100%;
 }
 
-/* GRID — mobile primeiro */
 .catalogo {
     padding: 20px 16px;
     display: flex;
@@ -174,7 +177,6 @@ body {
     gap: 20px;
 }
 
-/* TABLET */
 @media (min-width: 600px) {
     .catalogo {
         flex-direction: row;
@@ -184,7 +186,6 @@ body {
     }
 }
 
-/* DESKTOP */
 @media (min-width: 1024px) {
     .catalogo {
         gap: 30px;
@@ -192,7 +193,6 @@ body {
     }
 }
 
-/* CARD */
 .product-card {
     background: #1F1F1F;
     padding: 20px;
@@ -203,28 +203,24 @@ body {
     transition: 0.3s;
 }
 
-/* TABLET+ */
 @media (min-width: 600px) {
     .product-card {
         width: 220px;
     }
 }
 
-/* IMAGEM */
 .product-card img {
     width: 100%;
     border-radius: 12px;
     margin-bottom: 10px;
 }
 
-/* PREÇO */
 .price {
     color: #EC4899;
     font-weight: bold;
     margin: 10px 0;
 }
 
-/* BOTÃO */
 .product-card button {
     background: #7C3AED;
     border: none;
@@ -236,7 +232,6 @@ body {
     width: 100%;
 }
 
-/* HOVER */
 .product-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 0 20px #7C3AED;
