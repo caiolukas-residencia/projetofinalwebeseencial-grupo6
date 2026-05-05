@@ -11,7 +11,7 @@ const inputImagem = document.getElementById('imagemBase64');
 if (formPuff) {
     console.log("Formulário encontrado! O JS está pronto para interceptar.");
 } else {
-    console.error("ERRO: Formulário não encontrado. Verifique se a tag <form> tem o id='formPuff'.");
+    console.error("ERRO: Formulário não encontrado.");
 }
 
 // Lógica do Desenho
