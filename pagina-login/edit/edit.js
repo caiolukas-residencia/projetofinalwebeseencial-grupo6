@@ -25,7 +25,7 @@ async function editUser() {
       body: JSON.stringify(user)
     });
 
-    location.href = "../home/home.html";
+    location.href = "../../home/home.html";
     alert('Editou com sucesso', response);
   }
 
