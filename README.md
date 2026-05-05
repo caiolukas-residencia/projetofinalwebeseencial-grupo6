@@ -66,7 +66,11 @@ O projeto foi construído utilizando as bases fundamentais do desenvolvimento we
 ├── customizado/          # svg, html, css e JavaScript
 ├── carrinho/             # html, css e JavaScript
 ├── checkout/             # html, css e JavaScript
-├── login/                # html, css e JavaScript
+├── pagina-login/         # JavaScript global
+   ├── delete/            # html, css e JavaScript
+   ├── edit/              # html, css e JavaScript
+   ├── login/             # html, css e JavaScript
+   ├── register/          # html, css e JavaScript
 └── README.md             # Documentação
 ```
 
