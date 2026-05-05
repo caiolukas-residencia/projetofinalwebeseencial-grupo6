@@ -5,6 +5,7 @@ body {
     color: #FFFFFF;
 }
 
+/* HEADER & NAVEGAÇÃO (MOBILE PADRÃO) */
 .header {
     background-color: rgba(31, 31, 31, 0.7);
     backdrop-filter: blur(10px);
@@ -18,14 +19,16 @@ body {
 
 .top-area {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 0 40px;
-    height: 70px;
+    padding: 15px 20px;
+    gap: 15px;
     position: relative;
 }
 
 .logo {
+    order: 1;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -36,16 +39,32 @@ body {
     color: #FFFFFF;
 }
 
-.logo:hover{
+.logo:hover {
+    transform: scale(1.2);
+}
+
+.icons {
+    order: 2;
+    display: flex;
+    gap: 20px;
+}
+
+.icons a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    color: #EC4899;
     transform: scale(1.2);
 }
 
 .search-box {
+    order: 3;
     display: flex;
-    width: 350px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    width: 100%;
 }
 
 .search-box input {
@@ -82,36 +101,19 @@ body {
     background-color: #EC4899;
 }
 
-.icons {
-    display: flex;
-    gap: 20px;
-    position: absolute;
-    right: 40px;
-}
-
-.icons a {
-    color: white;
-    font-size: 20px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.icons a:hover {
-    color: #EC4899;
-    transform: scale(1.2);
-}
-
 .navbar {
     border-top: 1px solid #2a2a2a;
 }
 
 .navbar ul {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 40px;
+    justify-content: center;
+    gap: 20px;
     list-style: none;
     margin: 0 auto;
-    padding: 5px 0;
+    padding: 10px 20px;
 }
 
 .navbar a {
@@ -142,6 +144,7 @@ body {
     width: 100%;
 }
 
+/* CARRINHO E COMPONENTES (MOBILE PADRÃO) */
 .glass-card {
     background: rgba(31, 31, 31, 0.6);
     backdrop-filter: blur(15px);
@@ -153,11 +156,10 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
 }
 
-.glass-card .btn.text-light:hover{
+.glass-card .btn.text-light:hover {
     transform: translateX(-2px);
-    color:#EC4899 !important;
+    color: #EC4899 !important;
 }
-
 
 .cart-item-img {
     width: 80px;
@@ -177,6 +179,7 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-radius: 10px;
     cursor: pointer;
+    padding: 12px 16px; /* Adicionado um padding base para toque no celular */
 }
 
 .btn-luxury:hover {
@@ -201,9 +204,7 @@ body {
     background-color: transparent !important;
 }
 
-.text-success{
-    color: white !important;
-}
+.text-success, 
 .text-warning {
     color: white !important;
 }
@@ -228,10 +229,10 @@ body {
 
 .btn-qty:hover {
     transform: translateY(-2px);
-    color:#EC4899;
+    color: #EC4899;
 }
 
-.text-danger{
+.text-danger {
     background: none;
     border: none;
     cursor: pointer;
@@ -240,4 +241,32 @@ body {
 
 .text-danger:hover {
     transform: translateY(-2px);
+}
+
+/* ADAPTAÇÕES DESKTOP (Telas maiores que 768px)*/
+@media (min-width: 768px) {
+    .top-area {
+        padding: 0 40px;
+        height: 70px;
+        flex-wrap: nowrap;
+    }
+
+    .search-box {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 350px;
+        order: initial;
+    }
+
+    .icons {
+        position: absolute;
+        right: 40px;
+        order: initial;
+    }
+
+    .navbar ul {
+        gap: 40px;
+        padding: 5px 0;
+    }
 }
